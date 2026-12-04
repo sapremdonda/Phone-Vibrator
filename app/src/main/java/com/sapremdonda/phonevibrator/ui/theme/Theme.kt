@@ -33,6 +33,9 @@ data class AppColors(
     val primary: Color,
     val onPrimary: Color,
     val secondary: Color,
+    val onSecondary: Color,
+    /** Text and icons on red (Stop, Delete) and other status colours. */
+    val onDanger: Color,
     val textPrimary: Color,
     val textSecondary: Color,
     val textTertiary: Color,
@@ -53,9 +56,11 @@ data class AppColors(
 }
 
 val LightAppColors = AppColors(
-    primary = Color(0xFFFF2D55),
+    primary = Color(0xFF000000),
     onPrimary = Color(0xFFFFFFFF),
-    secondary = Color(0xFFAF52DE),
+    secondary = Color(0xFFFFFFFF),
+    onSecondary = Color(0xFF000000),
+    onDanger = Color(0xFFFFFFFF),
     textPrimary = Color(0xFF1C1C1E),
     textSecondary = Color(0xFF55555B),
     textTertiary = Color(0xFF85858C),
@@ -71,9 +76,12 @@ val LightAppColors = AppColors(
 )
 
 val DarkAppColors = AppColors(
-    primary = Color(0xFFFF375F),
-    onPrimary = Color(0xFFFFFFFF),
-    secondary = Color(0xFFBF5AF2),
+    // Black and white swap in dark mode, so the brand stays visible on black.
+    primary = Color(0xFFFFFFFF),
+    onPrimary = Color(0xFF000000),
+    secondary = Color(0xFF000000),
+    onSecondary = Color(0xFFFFFFFF),
+    onDanger = Color(0xFFFFFFFF),
     textPrimary = Color(0xFFFFFFFF),
     textSecondary = Color(0xFFA1A1A8),
     textTertiary = Color(0xFF6E6E76),
@@ -108,11 +116,11 @@ private fun AppColors.toColorScheme(): ColorScheme {
         onPrimaryContainer = primary,
         inversePrimary = primary,
         secondary = secondary,
-        onSecondary = onPrimary,
+        onSecondary = onSecondary,
         secondaryContainer = soft(secondary).compositeOver(surface),
         onSecondaryContainer = secondary,
         tertiary = secondary,
-        onTertiary = onPrimary,
+        onTertiary = onSecondary,
         tertiaryContainer = soft(secondary).compositeOver(surface),
         onTertiaryContainer = secondary,
         background = background,
@@ -132,7 +140,7 @@ private fun AppColors.toColorScheme(): ColorScheme {
         outline = border,
         outlineVariant = separator,
         error = red,
-        onError = onPrimary,
+        onError = onDanger,
         errorContainer = soft(red).compositeOver(surface),
         onErrorContainer = red,
     )

@@ -174,7 +174,7 @@ private fun ThemeOption(mode: ThemeMode, selected: Boolean, onClick: () -> Unit)
             modifier = Modifier.weight(1f),
         )
         if (selected) {
-            Icon(Icons.Rounded.Check, contentDescription = stringResource(R.string.selected), tint = colors.primary)
+            Icon(Icons.Rounded.Check, contentDescription = stringResource(R.string.option_selected), tint = colors.primary)
         }
     }
 }

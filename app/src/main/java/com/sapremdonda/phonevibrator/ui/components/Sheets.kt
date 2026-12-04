@@ -17,7 +17,8 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -63,7 +64,7 @@ fun AppSheet(
     content: @Composable ColumnScope.(SheetCloser) -> Unit,
 ) {
     val colors = App.colors
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val state = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.PartiallyExpanded))
     val scope = rememberCoroutineScope()
     val closer = remember(state, onDismiss) { SheetCloser(scope, state, onDismiss) }
 

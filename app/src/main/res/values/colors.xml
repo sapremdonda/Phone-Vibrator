@@ -2,7 +2,7 @@
 <!-- Only for places Compose can't reach (window background, launcher icon,
      notification). The app's colours live in ui/theme/Theme.kt. -->
 <resources>
-    <color name="brand_primary">#FF2D55</color>
+    <color name="brand_primary">#000000</color>
     <color name="window_background">#F2F3F7</color>
     <color name="launcher_foreground">#FFFFFF</color>
 </resources>

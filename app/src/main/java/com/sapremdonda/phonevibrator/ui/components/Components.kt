@@ -43,6 +43,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -51,11 +52,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -233,7 +236,7 @@ fun PrimaryButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     icon: ImageVector? = null,
-) = FilledButton(text, onClick, modifier, enabled, icon, App.colors.primary)
+) = FilledButton(text, onClick, modifier, enabled, icon, App.colors.primary, App.colors.onPrimary)
 
 /** Filled red, for Stop, Delete and confirming anything destructive. */
 @Composable
@@ -243,7 +246,7 @@ fun DangerButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     icon: ImageVector? = null,
-) = FilledButton(text, onClick, modifier, enabled, icon, App.colors.red)
+) = FilledButton(text, onClick, modifier, enabled, icon, App.colors.red, App.colors.onDanger)
 
 @Composable
 private fun FilledButton(
@@ -253,6 +256,7 @@ private fun FilledButton(
     enabled: Boolean,
     icon: ImageVector?,
     container: Color,
+    content: Color,
 ) {
     val colors = App.colors
     val source = remember { MutableInteractionSource() }
@@ -263,7 +267,7 @@ private fun FilledButton(
         shape = AppShape,
         colors = ButtonDefaults.buttonColors(
             containerColor = container,
-            contentColor = colors.onPrimary,
+            contentColor = content,
             disabledContainerColor = colors.field,
             disabledContentColor = colors.textTertiary,
         ),
@@ -386,13 +390,14 @@ fun AppSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, enabled: 
             checkedThumbColor = colors.onPrimary,
             checkedTrackColor = colors.primary,
             checkedBorderColor = colors.primary,
-            uncheckedThumbColor = colors.onPrimary,
-            uncheckedTrackColor = colors.textTertiary.copy(alpha = 0.35f),
-            uncheckedBorderColor = Color.Transparent,
+            uncheckedThumbColor = colors.textTertiary,
+            uncheckedTrackColor = colors.field,
+            uncheckedBorderColor = colors.textTertiary.copy(alpha = 0.5f),
         ),
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppSlider(
     value: Float,
@@ -404,13 +409,16 @@ fun AppSlider(
     onValueChangeFinished: (() -> Unit)? = null,
 ) {
     val colors = App.colors
+    val state = remember(steps, valueRange) { SliderState(value, steps, valueRange) }
+    SideEffect { if (state.value != value) state.value = value }
     Slider(
-        value = value,
-        onValueChange = onValueChange,
+        state = state,
+        onValueChange = {
+            state.value = it
+            onValueChange(it)
+        },
         modifier = modifier.fillMaxWidth(),
         enabled = enabled,
-        valueRange = valueRange,
-        steps = steps,
         onValueChangeFinished = onValueChangeFinished,
         colors = SliderDefaults.colors(
             thumbColor = colors.primary,
@@ -431,7 +439,7 @@ fun AppSlider(
 
 /** An icon in a soft 36dp circle. */
 @Composable
-fun IconCircle(icon: ImageVector, tint: Color = App.colors.primary, modifier: Modifier = Modifier) {
+fun IconCircle(icon: ImageVector, modifier: Modifier = Modifier, tint: Color = App.colors.primary) {
     Box(
         modifier = modifier
             .size(36.dp)

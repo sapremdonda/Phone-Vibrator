@@ -8,7 +8,7 @@ A simple Android app that vibrates your phone, with easy controls for strength, 
 - Keeps vibrating with the screen off or the app in the background. An ongoing notification has a Stop button.
 - Light, Dark and "Same as phone" themes.
 
-Kotlin, Jetpack Compose and Material 3. Android 8.0+ (minSdk 26), targeting SDK 37.
+Kotlin, Jetpack Compose and Material 3. Android 8.0+ (minSdk 26), targeting SDK 37, compiled against SDK 37.2.
 
 ## Build
 
@@ -43,7 +43,9 @@ app/src/main/java/com/sapremdonda/phonevibrator/
 
 ## Brand colours
 
-Primary `#FF2D55` (dark `#FF375F`) and secondary `#AF52DE` (dark `#BF5AF2`). To change them, edit `LightAppColors` and `DarkAppColors` in `ui/theme/Theme.kt`, and `brand_primary` in `res/values/colors.xml`. The XML colour is only for the launcher icon and notification.
+Black and white. In light mode the primary colour is black and the secondary is white. Dark mode swaps them, so the brand stays visible on the black background. Red, green and orange are used only where they mean something.
+
+To change them, edit `LightAppColors` and `DarkAppColors` in `ui/theme/Theme.kt`, and `brand_primary` in `res/values/colors.xml`. The XML colour is only for the launcher icon and notification.
 
 ## Licences
 
