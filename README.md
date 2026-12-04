@@ -20,6 +20,27 @@ Kotlin, Jetpack Compose and Material 3. Android 8.0+ (minSdk 26), targeting SDK 
 ./gradlew testDebugUnitTest
 ```
 
+## Releasing
+
+Releases are automatic. To publish a new one, raise `versionName` (and `versionCode`) in `app/build.gradle.kts` and push to `main`. The [Release workflow](.github/workflows/release.yml) then:
+
+1. Skips, if that version already has a release.
+2. Runs the unit tests and builds the release APK, signed with your key.
+3. Creates the `v<version>` tag and a GitHub release with the APK attached.
+
+You can also run it by hand: **Actions → Release → Run workflow**.
+
+It needs four repository secrets (**Settings → Secrets and variables → Actions**):
+
+| Secret | Value |
+| --- | --- |
+| `KEYSTORE_BASE64` | The keystore file, base64-encoded: `base64 -w0 phone-vibrator-release.jks` |
+| `KEYSTORE_PASSWORD` | `storePassword` from `keystore.properties` |
+| `KEY_ALIAS` | `keyAlias` from `keystore.properties` |
+| `KEY_PASSWORD` | `keyPassword` from `keystore.properties` |
+
+For a signed build on your own computer, put `keystore.properties` and the keystore in the project's root folder (git ignores both) and run `./gradlew assembleRelease`.
+
 ## Project layout
 
 ```
