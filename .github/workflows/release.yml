@@ -53,12 +53,19 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          missing=0
           for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
             if [ -z "${!name}" ]; then
-              echo "::error::Repository secret $name is missing. See 'Releasing' in README.md."
-              exit 1
+              echo "::error::Repository secret $name is missing or empty."
+              missing=1
+            else
+              echo "$name is set."
             fi
           done
+          if [ "$missing" = 1 ]; then
+            echo "::error::Add the missing secrets under Settings > Secrets and variables > Actions > Repository secrets. See 'Releasing' in README.md."
+            exit 1
+          fi
 
       - uses: actions/setup-java@v5
         if: steps.check.outputs.skip == 'false'
