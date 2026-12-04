@@ -11,3 +11,8 @@
 .cxx/
 *.apk
 *.aab
+
+# Release signing: never commit these
+keystore.properties
+*.jks
+*.keystore
