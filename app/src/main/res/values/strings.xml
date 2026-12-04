@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Phone Vibrator</string>
+
+    <!-- Common -->
+    <string name="done">Done</string>
+    <string name="cancel">Cancel</string>
+    <string name="are_you_sure">Are you sure?</string>
+    <string name="selected">Selected</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="percent">%1$d%%</string>
+
+    <!-- Tabs -->
+    <string name="tab_vibrate">Vibrate</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Vibrate screen -->
+    <string name="vibrate_title">Vibrate</string>
+    <string name="hero_ready">Ready to vibrate</string>
+    <string name="hero_summary">%1$s · %2$s · %3$s</string>
+    <string name="hero_vibrating">Vibrating</string>
+    <string name="hero_left">left</string>
+    <string name="hero_no_limit">No time limit. Tap Stop when you\'re done.</string>
+    <string name="no_vibrator">This phone doesn\'t seem to have a vibration motor.</string>
+
+    <string name="strength">Strength</string>
+    <string name="strength_low">Low</string>
+    <string name="strength_medium">Medium</string>
+    <string name="strength_high">High</string>
+    <string name="strength_max">Max</string>
+    <string name="no_strength_control">This phone vibrates at one fixed strength.</string>
+
+    <string name="pattern">Pattern</string>
+    <string name="pattern_steady">Steady</string>
+    <string name="pattern_pulse">Pulse</string>
+    <string name="pattern_heartbeat">Heartbeat</string>
+    <string name="pattern_waves">Waves</string>
+    <string name="pattern_rapid">Rapid</string>
+    <string name="pattern_sos">SOS</string>
+    <string name="pattern_steady_description">One long, even buzz.</string>
+    <string name="pattern_pulse_description">On and off, at a calm pace.</string>
+    <string name="pattern_heartbeat_description">Two quick beats, then a rest.</string>
+    <string name="pattern_waves_description">Slowly builds up, then fades away.</string>
+    <string name="pattern_rapid_description">Fast, short taps.</string>
+    <string name="pattern_sos_description">Three short, three long, three short.</string>
+
+    <string name="timer">Timer</string>
+    <string name="timer_no_limit">No limit</string>
+    <string name="timer_minutes">%1$d min</string>
+    <plurals name="timer_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Settings</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="section_vibration">Vibration</string>
+    <string name="keep_screen_on">Keep screen on</string>
+    <string name="keep_screen_on_subtitle">While vibrating, with the app open</string>
+    <string name="test_buzz">Test buzz</string>
+    <string name="test_buzz_subtitle">A short buzz to check the motor</string>
+    <string name="test_buzz_busy">Stop vibrating first</string>
+    <string name="strength_control">Strength control</string>
+    <string name="strength_control_yes">Your phone can change strength</string>
+    <string name="strength_control_no">Your phone has one fixed strength</string>
+
+    <string name="section_other">Other</string>
+    <string name="version">Version</string>
+    <string name="reset_settings">Reset settings</string>
+    <string name="reset_settings_subtitle">Go back to how the app started</string>
+    <string name="reset_confirm_text">Your strength, pattern, timer and theme will go back to how they were when you first opened the app.</string>
+    <string name="reset">Reset</string>
+
+    <!-- Notification -->
+    <string name="notification_channel">Vibration</string>
+    <string name="notification_channel_description">Shows while the phone is vibrating, with a Stop button.</string>
+    <string name="notification_title">Vibrating</string>
+    <string name="notification_no_limit">Tap Stop when you\'re done</string>
+    <string name="notification_timer">Stops by itself when the timer ends</string>
+</resources>
